@@ -1,0 +1,244 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Portal de Pedidos",
+    "version": "1.0.0",
+    "description": "API fictícia usada no laboratório de testes do INSS."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Servidor atual"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Estado",
+      "description": "Disponibilidade da API"
+    },
+    {
+      "name": "Autenticação",
+      "description": "Entrada e identificação do utilizador"
+    },
+    {
+      "name": "Pedidos",
+      "description": "Consulta de pedidos, histórico e anexos"
+    }
+  ],
+  "paths": {
+    "/api/saude": {
+      "get": {
+        "tags": ["Estado"],
+        "summary": "Verificar se a API está disponível",
+        "responses": {
+          "200": {
+            "description": "API disponível"
+          }
+        }
+      }
+    },
+    "/api/login": {
+      "post": {
+        "tags": ["Autenticação"],
+        "summary": "Entrar no sistema",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["username", "password"],
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "example": "celina"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "celina123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Entrada realizada e token criado"
+          },
+          "401": {
+            "description": "Credenciais inválidas"
+          }
+        }
+      }
+    },
+    "/api/me": {
+      "get": {
+        "tags": ["Autenticação"],
+        "summary": "Consultar o utilizador atual",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Utilizador identificado"
+          },
+          "401": {
+            "description": "Sessão não iniciada"
+          }
+        }
+      }
+    },
+    "/api/pedidos/{numero}": {
+      "get": {
+        "tags": ["Pedidos"],
+        "summary": "Consultar um pedido",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "description": "Número do pedido",
+            "schema": {
+              "type": "string"
+            },
+            "example": "1001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pedido encontrado"
+          },
+          "400": {
+            "description": "Formato do número inválido"
+          },
+          "401": {
+            "description": "Sessão não iniciada"
+          },
+          "404": {
+            "description": "Pedido não encontrado"
+          }
+        }
+      }
+    },
+    "/api/pedidos/{numero}/historico": {
+      "get": {
+        "tags": ["Pedidos"],
+        "summary": "Consultar o histórico de um pedido",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "description": "Número do pedido",
+            "schema": {
+              "type": "string"
+            },
+            "example": "1003"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Histórico apresentado"
+          },
+          "401": {
+            "description": "Sessão não iniciada"
+          },
+          "404": {
+            "description": "Pedido não encontrado"
+          }
+        }
+      }
+    },
+    "/api/pedidos/{numero}/anexos": {
+      "post": {
+        "tags": ["Pedidos"],
+        "summary": "Enviar anexos para um pedido",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "description": "Número do pedido",
+            "schema": {
+              "type": "string"
+            },
+            "example": "1001"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["anexos"],
+                "properties": {
+                  "anexos": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["nome"],
+                      "properties": {
+                        "nome": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "anexos": [
+                    {
+                      "nome": "documento-1.pdf"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Anexos recebidos"
+          },
+          "400": {
+            "description": "Quantidade de anexos inválida"
+          },
+          "401": {
+            "description": "Sessão não iniciada"
+          },
+          "404": {
+            "description": "Pedido não encontrado"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Token"
+      }
+    }
+  }
+}

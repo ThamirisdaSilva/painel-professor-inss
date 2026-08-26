@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Portal de Pedidos — Swagger</title>
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui.css"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        background: #f4f4f4;
+      }
+
+      .topbar {
+        background: #1026a3;
+        color: white;
+        padding: 16px 32px;
+        font-family: Arial, sans-serif;
+      }
+
+      .topbar strong {
+        font-size: 20px;
+      }
+
+      .topbar span {
+        margin-left: 12px;
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <strong>ALUN BUSINESS</strong>
+      <span>Portal de Pedidos — documentação da API</span>
+    </header>
+
+    <div id="swagger-ui"></div>
+
+    <script
+      src="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui-bundle.js"
+      crossorigin
+    ></script>
+
+    <script>
+      window.onload = function () {
+        SwaggerUIBundle({
+          url: "/openapi.json",
+          dom_id: "#swagger-ui",
+          deepLinking: true,
+          presets: [SwaggerUIBundle.presets.apis]
+        });
+      };
+    </script>
+  </body>
+</html>
